@@ -1,0 +1,26 @@
+title: Successful Logon After Repeated Failures
+id: 7e1c5a2b-4f3d-4a1e-9b6c-1a2b3c4d5e02
+status: experimental
+description: Detects a successful logon for an account that had several failed logons immediately beforehand, a classic indicator of a brute-force attack that succeeded.
+references:
+  - https://attack.mitre.org/techniques/T1110/
+  - https://attack.mitre.org/techniques/T1078/
+author: Noah Page
+date: 2026/06/10
+logsource:
+  product: windows
+  service: security
+detection:
+  failures:
+    EventID: 4625
+  success:
+    EventID: 4624
+  timeframe: 10m
+  condition: failures | count() by TargetUserName >= 3 and success
+falsepositives:
+  - A user who mistyped their password several times then logged in successfully
+level: critical
+tags:
+  - attack.credential_access
+  - attack.t1110
+  - attack.t1078

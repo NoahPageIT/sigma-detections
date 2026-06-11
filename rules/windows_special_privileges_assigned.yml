@@ -1,0 +1,28 @@
+title: Sensitive Privileges Assigned to New Logon
+id: 7e1c5a2b-4f3d-4a1e-9b6c-1a2b3c4d5e08
+status: experimental
+description: Detects assignment of sensitive privileges (e.g. SeDebugPrivilege, SeTcbPrivilege) to a logon by a non-system account, indicating an administrative or potentially abused privileged session.
+references:
+  - https://attack.mitre.org/techniques/T1078/003/
+author: Noah Page
+date: 2026/06/10
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4672
+  filter_system:
+    SubjectUserName:
+      - 'SYSTEM'
+      - 'LOCAL SERVICE'
+      - 'NETWORK SERVICE'
+    SubjectUserName|endswith: '$'
+  condition: selection and not filter_system
+falsepositives:
+  - Routine administrator logons
+  - Service accounts that legitimately hold privileges
+level: low
+tags:
+  - attack.privilege_escalation
+  - attack.t1078.003

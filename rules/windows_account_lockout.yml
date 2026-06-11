@@ -1,0 +1,22 @@
+title: Account Locked Out
+id: 7e1c5a2b-4f3d-4a1e-9b6c-1a2b3c4d5e06
+status: experimental
+description: Detects an account lockout, frequently the tail end of a brute-force attempt against a single account.
+references:
+  - https://attack.mitre.org/techniques/T1110/
+author: Noah Page
+date: 2026/06/10
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4740
+  condition: selection
+falsepositives:
+  - A user repeatedly entering the wrong password
+  - A device with a stale stored credential
+level: medium
+tags:
+  - attack.credential_access
+  - attack.t1110

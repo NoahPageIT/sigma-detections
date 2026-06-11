@@ -1,0 +1,21 @@
+title: Security Audit Log Cleared
+id: 7e1c5a2b-4f3d-4a1e-9b6c-1a2b3c4d5e05
+status: experimental
+description: Detects clearing of the Windows Security event log, a strong anti-forensics / cover-tracks signal that should rarely occur outside of explicit administrative action.
+references:
+  - https://attack.mitre.org/techniques/T1070/001/
+author: Noah Page
+date: 2026/06/10
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+falsepositives:
+  - Intentional log rotation or maintenance by an administrator
+level: critical
+tags:
+  - attack.defense_evasion
+  - attack.t1070.001
